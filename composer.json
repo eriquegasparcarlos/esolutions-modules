@@ -1,0 +1,55 @@
+{
+    "name": "esolutions/modules",
+    "description": "Kernel de modulos removibles para Laravel: descubrimiento por convencion, dependencias declaradas y gating por tenant",
+    "type": "library",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Carlos Erique Gaspar",
+            "email": "eriquegasparcarlos@gmail.com"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "esolutions/tenancy": "@dev"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../esolutions-tenancy",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "suggest": {
+        "esolutions/tenancy": "Habilita el middleware module: (gating por empresa via tenant_modules)"
+    },
+    "autoload": {
+        "psr-4": {
+            "Esolutions\\Modules\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Esolutions\\Modules\\Tests\\": "tests/",
+            "ModulesFixture\\": "tests/Fixtures/modules/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Esolutions\\Modules\\ModulesServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
